@@ -2,7 +2,7 @@
 
 **English** | [简体中文](verification_log.zh-CN.md)
 
-This is the translated verification record delivered with the evaluation materials. Its original heading was “D 指标核验记录” (“D metric verification record”). That historical heading identifies the delivered record; substantive authorship follows the project's [contribution statement](../../TEAM_PROGRESS.md), rather than being inferred from the heading or uploading account. The figures below preserve the recorded checks and are not a claim of a new verification run.
+These checks compare the released evaluation tables with the saved runs. The values below record the original verification.
 
 - Rows in `all-49-settings.csv`: **49** (expected: 49).
 - Method × alpha × seed coverage is complete:

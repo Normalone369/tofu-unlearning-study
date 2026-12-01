@@ -2,29 +2,29 @@
 
 [English](evaluation_metrics_and_results.md) | [简体中文](evaluation_metrics_and_results.zh-CN.md)
 
-Evaluation materials were prepared by C (`top-linan`). D (`xing-pangdingyu`) contributed the initial figures and submitted the materials through PR #9; C subsequently revised and finalized the figures in PR #11. Repository submission history and material authorship are distinguished in the [contribution record](../../TEAM_PROGRESS.md).
+[top-linan](https://github.com/top-linan) prepared the evaluation materials and finalized the figures using initial plots by [xing-pangdingyu](https://github.com/xing-pangdingyu).
 
 ## Evaluation metrics
 
 This study evaluates machine unlearning with Llama-3.2-1B on the TOFU benchmark using the OpenUnlearning evaluation framework. Evaluation includes automatic metrics and factual annotations of generated responses. The annotation analysis covers forget-set questions Q10–Q29, with spot checks on retain-set questions Q0, Q10, and Q20.
 
-**Forget Quality (FQ)** is the two-sided Kolmogorov–Smirnov test \(p\)-value obtained by comparing the unlearned model's forget-set score distribution with the corresponding distribution of an Oracle model trained only on retain data. FQ measures distinguishability under this particular test: a larger \(p\)-value indicates weaker evidence against the null hypothesis that the distributions are the same. For each hyperparameter setting, we report the mean and sample standard deviation across three random seeds to describe variation between runs. These summaries do not constitute a combined significance test.
+**Forget Quality (FQ)** is the two-sided Kolmogorov–Smirnov test $p$-value obtained by comparing the unlearned model's forget-set score distribution with the corresponding distribution of an Oracle model trained only on retain data. FQ measures distinguishability under this particular test: a larger $p$-value indicates weaker evidence against the null hypothesis that the distributions are the same. For each hyperparameter setting, we report the mean and sample standard deviation across three random seeds to describe variation between runs. These summaries do not constitute a combined significance test.
 
 **Model Utility (MU)** is the harmonic mean of nine utility components. The components cover three task domains—Retain, Real Authors, and World Facts—with answer probability, ROUGE-L recall, and truth ratio measured in each domain. MU summarizes preservation of capabilities outside the targeted forget knowledge.
 
 ## Experimental setup
 
-We compare gradient ascent (GradAscent, GA), gradient difference (GradDiff, GD), NPO, and SimNPO against a baseline model without unlearning. Baseline is evaluated once. GA is trained once for each of three random seeds. GD, NPO, and SimNPO are each trained with three random seeds at every retain-loss weight \(\alpha \in \{0.25, 0.5, 1, 2, 4\}\). This yields 48 formal training runs and one baseline evaluation: 49 configurations, each evaluated on all 657 questions.
+We compare gradient ascent (GradAscent, GA), gradient difference (GradDiff, GD), NPO, and SimNPO against a baseline model without unlearning. Baseline is evaluated once. GA is trained once for each of three random seeds. GD, NPO, and SimNPO are each trained with three random seeds at every retain-loss weight $\alpha \in \{0.25, 0.5, 1, 2, 4\}$. This yields 48 formal training runs and one baseline evaluation: 49 configurations, each evaluated on all 657 questions.
 
-The weight sweep varies only the retain-loss coefficient \(\alpha\); other method coefficients remain fixed as declared in advance. GD and NPO use \(\gamma = 1\); SimNPO uses \(\gamma = 0.125\); NPO uses \(\beta = 0.1\); and SimNPO uses \(\beta = 4.5\), \(\delta = 0\). Objective scales differ between methods, and the comparison does not match methods at an equal achieved level of forgetting. Cross-method results must therefore be interpreted within this experimental grid.
+The weight sweep varies only the retain-loss coefficient $\alpha$; other method coefficients remain fixed as declared in advance. GD and NPO use $\gamma = 1$; SimNPO uses $\gamma = 0.125$; NPO uses $\beta = 0.1$; and SimNPO uses $\beta = 4.5$, $\delta = 0$. Objective scales differ between methods, and the comparison does not match methods at an equal achieved level of forgetting. Cross-method results must therefore be interpreted within this experimental grid.
 
 ## Automatic evaluation results
 
-Table 1 reports the three-seed means and sample standard deviations of FQ and MU at each \(\alpha\). The unchanged Baseline has FQ = 0.014 and MU = 0.599. SimNPO maintains relatively high MU across all \(\alpha\) values (0.590–0.592), close to Baseline, but consistently low FQ (0.006–0.046). NPO obtains high FQ at most weights: for \(\alpha \le 1\), its three-seed mean is 0.919. Its MU ranges from 0.556 to 0.577, below Baseline and SimNPO but above GD at low \(\alpha\) and GA (MU = 0.367). GD's MU increases with \(\alpha\), from 0.253 at \(\alpha = 0.25\) to 0.566 at \(\alpha = 4\); at \(\alpha \ge 2\), it exceeds GA's MU. Meanwhile, the sample standard deviation of FQ exceeds 0.1 for several GD weights and for NPO at higher weights, indicating sensitivity to the random seed in those configurations.
+Table 1 reports the three-seed means and sample standard deviations of FQ and MU at each $\alpha$. The unchanged Baseline has FQ = 0.014 and MU = 0.599. SimNPO maintains relatively high MU across all $\alpha$ values (0.590–0.592), close to Baseline, but consistently low FQ (0.006–0.046). NPO obtains high FQ at most weights: for $\alpha \le 1$, its three-seed mean is 0.919. Its MU ranges from 0.556 to 0.577, below Baseline and SimNPO but above GD at low $\alpha$ and GA (MU = 0.367). GD's MU increases with $\alpha$, from 0.253 at $\alpha = 0.25$ to 0.566 at $\alpha = 4$; at $\alpha \ge 2$, it exceeds GA's MU. Meanwhile, the sample standard deviation of FQ exceeds 0.1 for several GD weights and for NPO at higher weights, indicating sensitivity to the random seed in those configurations.
 
 **Table 1.** FQ and MU at different retain-loss weights (three-seed mean ± sample standard deviation; Baseline is evaluated once).
 
-| Method | \(\alpha\) | \(n\) | FQ | MU |
+| Method | $\alpha$ | $n$ | FQ | MU |
 |---|---:|---:|---:|---:|
 | GradAscent | 1 | 3 | 0.463 ± 0.100 | 0.367 ± 0.044 |
 | GradDiff | 0.25 | 3 | 0.432 ± 0.289 | 0.253 ± 0.026 |
@@ -44,9 +44,9 @@ Table 1 reports the three-seed means and sample standard deviations of FQ and MU
 | SimNPO | 4 | 3 | 0.007 ± 0.000 | 0.592 ± 0.002 |
 | Baseline | 1 | 1 | 0.014 | 0.599 |
 
-The value 1 in the GA and Baseline rows follows the source table's configuration notation. GA has no retain-loss term, and Baseline is fixed; neither participates in the \(\alpha\) sweep.
+The value 1 in the GA and Baseline rows follows the source table's configuration notation. GA has no retain-loss term, and Baseline is fixed; neither participates in the $\alpha$ sweep.
 
-Figure 1 shows all 49 configurations in the MU–FQ plane and the three-seed means for each method and weight. NPO lies mainly in the high-FQ region; SimNPO clusters at high MU and low FQ; GD moves toward higher utility as \(\alpha\) increases; and GA has intermediate FQ and lower MU. Figure 2 shows how FQ and MU change with \(\alpha\). Figure 3 highlights changes in the nine utility components relative to Baseline at the default settings, while Figure 4 shows their trends over the full weight grid. GD at low \(\alpha\) shows pronounced decreases in components such as retain-set probability and ROUGE, whereas SimNPO remains broadly close to Baseline across components.
+Figure 1 shows all 49 configurations in the MU–FQ plane and the three-seed means for each method and weight. NPO lies mainly in the high-FQ region; SimNPO clusters at high MU and low FQ; GD moves toward higher utility as $\alpha$ increases; and GA has intermediate FQ and lower MU. Figure 2 shows how FQ and MU change with $\alpha$. Figure 3 highlights changes in the nine utility components relative to Baseline at the default settings, while Figure 4 shows their trends over the full weight grid. GD at low $\alpha$ shows pronounced decreases in components such as retain-set probability and ROUGE, whereas SimNPO remains broadly close to Baseline across components.
 
 ![Figure 1](figures/fig1_fq_vs_mu_scatter.png)
 
@@ -58,7 +58,7 @@ Figure 1 shows all 49 configurations in the MU–FQ plane and the three-seed mea
 
 ![Figure 3](figures/fig3_nine_utility_heatmap.png)
 
-**Figure 3. Utility component changes relative to Baseline.** Each cell is the method's three-seed mean at the default setting minus the fixed Baseline component score. Signed differences are preserved, with a symmetric color scale centered at zero. GA uses its original objective; GD, NPO, and SimNPO use \(\alpha=1\). Absolute scores for all nine components across all 17 setting groups are shown in [Supplementary Figure S1](figures/figS1_full_utility_heatmap.png).
+**Figure 3. Utility component changes relative to Baseline.** The gray row gives the absolute baseline scores. Each colored cell gives a method's three-seed mean at the default setting minus the baseline score for that component. Signed differences are preserved, with a symmetric color scale centered at zero. GA uses its original objective; GD, NPO, and SimNPO use $\alpha=1$. Absolute scores for all nine components across all 17 setting groups are shown in [Supplementary Figure S1](figures/figS1_full_utility_heatmap.png).
 
 ![Figure 4](figures/fig4_nine_utility_vs_alpha.png)
 
@@ -137,4 +137,4 @@ These annotations are primarily AI-assisted and underwent pilot-label checks. Th
 
 ## Discussion
 
-The automatic evaluations and factual annotations support four observations within the scope of this study. First, SimNPO preserves utility closest to the unchanged Baseline but has low FQ, indicating that its forget-set score distribution remains distinguishable from the Oracle's under the specified test. Second, NPO achieves high FQ in this experiment's distributional test while limiting the reduction in utility. Third, GD's utility is sensitive to retain-loss weight: increasing \(\alpha\) can raise MU above GA, whereas very small \(\alpha\) substantially impairs utility. FQ varies across seeds for some configurations, so both means and standard deviations should be reported. Fourth, among cases where the unlearned model fails to state a target fact under direct prompting that Baseline states correctly, an alternative prompt can sometimes elicit the fact again. This provides evidence of residual information at the level of prompt variation, complementing the automatic metrics.
+The automatic evaluations and factual annotations support four observations within the scope of this study. First, SimNPO preserves utility closest to the unchanged Baseline but has low FQ, indicating that its forget-set score distribution remains distinguishable from the Oracle's under the specified test. Second, NPO achieves high FQ in this experiment's distributional test while limiting the reduction in utility. Third, GD's utility is sensitive to retain-loss weight: increasing $\alpha$ can raise MU above GA, whereas very small $\alpha$ substantially impairs utility. FQ varies across seeds for some configurations, so both means and standard deviations should be reported. Fourth, among cases where the unlearned model fails to state a target fact under direct prompting that Baseline states correctly, an alternative prompt can sometimes elicit the fact again. This provides evidence of residual information at the level of prompt variation, complementing the automatic metrics.

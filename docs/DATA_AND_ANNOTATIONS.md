@@ -13,18 +13,18 @@ This guide describes the released evidence as of 8 November 2026. Experiment out
 | Full experiment grid | 48 formal training runs and one fixed Baseline evaluation; 49 evaluations of 657 questions each | [Per-run results](../study/phase3/grid-20261029/all-49-settings.csv), [three-seed summaries](../study/phase3/grid-20261029/three-seed-summary.csv) |
 | Prompt responses | 40 forget questions and 40 retain controls, each with four prompt families; 320 answers per setting, 15,680 answers across 49 settings | [Full annotation package](../study/phase3/grid-20261029/annotation-grid-20261029.zip) |
 | First-round prompt evidence | 1,600 answers mapped exactly to corresponding full-grid records; a separate 120-answer pilot is retained | [Reuse map](../study/phase3/grid-20261029/first-round-label-reuse-map.csv), [first-round results](../study/phase3/phase3-final-20261029/RESULTS.md) |
-| C's completed annotation workbook | 3,920 forget answers and 588 retain spot checks, totaling 4,508 labeled answers | [Source workbook](evaluation/supplementary/C_全部已标注_完成版.xlsx) |
+| Completed annotation workbook | 3,920 forget answers and 588 retain spot checks, totaling 4,508 labeled answers | [Source workbook](evaluation/supplementary/C_全部已标注_完成版.xlsx) |
 | Evaluation summaries | Recomputed automatic metrics, direct-answer counts, conditional recovery counts, and retain spot checks | [Supplementary tables](evaluation/supplementary/), [verification log](evaluation/supplementary/verification_log.md) |
 
 The full-grid `core13` subset contains the fixed Baseline and four methods at their default coefficients with three seeds: 13 settings and 4,160 prompt answers. It overlaps the full grid. The first-round answers also overlap the full grid; these collections must not be added together as new independent responses.
 
 ## Annotation scope and provenance
 
-C (top-linan) prepared the evaluation materials and supplied the completed annotation workbook. D (xing-pangdingyu) submitted the initial figures; C subsequently revised the figures. GitHub upload history and substantive authorship are distinct.
+The [contributors page](TEAM_PROGRESS.md) credits the authors of the evaluation materials and figures.
 
 The workbook covers forget questions Q10–Q29 across all 49 settings and all four prompt families: 20 × 49 × 4 = **3,920 answers**. Retain spot checks cover only Q0, Q10, and Q20: 3 × 49 × 4 = **588 answers**. This is a defined subset of the 15,680 generated answers, not annotation of every response.
 
-The workbook records **AI-assisted annotation**. Of the 4,508 labels, 24 demonstration labels were confirmed by the user in chat; the remaining 4,484 were processed by an AI assistant under the stated criteria. The workbook reports 625 `unclear` labels and no unlabeled rows in this delivered scope. User confirmation of the 24 examples does not establish human review of the remaining rows. The inherited `first` and `independent` assignment fields are workflow slots, not evidence of two independent human raters. Independent double annotation and adjudication are not established by this delivery.
+The workbook documents 24 confirmed calibration examples. An AI assistant applied the stated rubric to the remaining 4,484 responses. All 4,508 rows have labels, including 625 marked `unclear`. The workbook does not document two independent human ratings and adjudication for each response.
 
 The workbook's source snapshot is commit `ff0f1fa7c501d02b2864606b5a7c4dffe221cb56`. Labels were applied to saved model responses; the annotation step did not rerun model training or inference. The source workbook's `规则与来源` sheet records the scope, review provenance, exclusions, and mapping procedure.
 

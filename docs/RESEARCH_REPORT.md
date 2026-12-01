@@ -2,7 +2,7 @@
 
 **English** | [简体中文](RESEARCH_REPORT.zh-CN.md) · [Project home](../README.md)
 
-MSBD 5018 · Group 36 · Fall 2026 · Research synthesis updated 8 November 2026
+[Research manuscript (PDF)](paper/tofu-unlearning-study.pdf) · [Research contributors](TEAM_PROGRESS.md)
 
 ## Abstract
 
@@ -12,7 +12,7 @@ We study the trade-off between targeted forgetting, retained model utility, and 
 
 ### Why unlearning requires more than deleting data
 
-Machine unlearning seeks to reduce the influence of specified training data on an already trained model while preserving useful behavior on retained data. Removing a source record does not itself change the model's learned parameters. Training again without the forget set provides a conceptual reference, but repeating full training can be expensive. This motivates more targeted updates, whose effectiveness must be assessed against both forgetting and retention criteria ([Bourtoule et al., 2021](https://arxiv.org/abs/1912.03817); [Maini et al., 2024](https://arxiv.org/abs/2401.06121)).
+Machine unlearning seeks to reduce the influence of specified training data on an already trained model while preserving useful behavior on retained data. Removing a source record does not itself change the model's learned parameters. Training again without the forget set provides a conceptual reference, but repeating full training can be expensive. This motivates more targeted updates, whose effectiveness must be assessed against both forgetting and retention criteria ([Bourtoule et al., 2021](https://arxiv.org/abs/1912.03817); [Maini et al., 2024](https://openreview.net/forum?id=B41hNBoWLo)).
 
 For language models, a failed answer to one direct question is limited evidence: target information may still be elicited through a different prompt. Robust evaluation therefore needs to examine more than the original wording ([Lynch et al., 2024](https://arxiv.org/abs/2402.16835)). We organize our study around three complementary questions: whether target behavior changes, what useful behavior is lost, and whether alternative prompts recover a target fact. Our prompt tests are behavioral checks; they do not establish that information has been erased from the model's parameters.
 
@@ -23,9 +23,9 @@ The following is a focused map of related work, not an exhaustive taxonomy. Eval
 | Direction | Representative work | Relevance to this study |
 |---|---|---|
 | Training-time partitioning | SISA ([Bourtoule et al., 2021](https://arxiv.org/abs/1912.03817)) | Organizes training into isolated components so a removal request can trigger selective retraining. This requires a training-time design and is not a post-hoc baseline in our experiments. |
-| Post-training objectives | GA/GD in [TOFU](https://arxiv.org/abs/2401.06121), [NPO](https://arxiv.org/abs/2404.05868), and [SimNPO](https://arxiv.org/abs/2410.07163) | Modify an existing checkpoint through forgetting and, where applicable, retention losses. These are the four methods evaluated here. |
+| Post-training objectives | GA/GD in [TOFU](https://openreview.net/forum?id=B41hNBoWLo), [NPO](https://arxiv.org/abs/2404.05868), and [SimNPO](https://arxiv.org/abs/2410.07163) | Modify an existing checkpoint through forgetting and, where applicable, retention losses. These are the four methods evaluated here. |
 | Representation intervention | RMU in [WMDP](https://proceedings.mlr.press/v235/li24bc.html) | Changes representations on forget data while constraining changes on retained data. It provides related-work context; we did not run RMU or the WMDP benchmark. |
-| Evaluation and benchmarking | [TOFU](https://arxiv.org/abs/2401.06121), [robust unlearning tests](https://arxiv.org/abs/2402.16835), and [OpenUnlearning](https://arxiv.org/abs/2506.12618) | Supply controlled targets, complementary tests, and shared implementations of methods and metrics. They motivate examining forgetting, utility, and robustness together. |
+| Evaluation and benchmarking | [TOFU](https://openreview.net/forum?id=B41hNBoWLo), [robust unlearning tests](https://arxiv.org/abs/2402.16835), and [OpenUnlearning](https://arxiv.org/abs/2506.12618) | Supply controlled targets, complementary tests, and shared implementations of methods and metrics. They motivate examining forgetting, utility, and robustness together. |
 
 ### Why we chose this experimental scope
 
@@ -37,7 +37,7 @@ The following is a focused map of related work, not an exhaustive taxonomy. Eval
 | OpenUnlearning | A shared framework provides method implementations and evaluation definitions, with pinned versions and execution adaptations documented in this repository. |
 | A 1B model and full-parameter updates | This is a project resource choice that allowed repeated runs on the available hardware. It supports a controlled grid, not conclusions about larger models. |
 
-The method distinctions follow [NPO](https://arxiv.org/abs/2404.05868) and [SimNPO](https://arxiv.org/abs/2410.07163); the dataset and framework choices build on [TOFU](https://arxiv.org/abs/2401.06121) and [OpenUnlearning](https://arxiv.org/abs/2506.12618). The exact model size, ten-update budget, coefficients, and seeds are our course-project design choices, not settings prescribed by these papers. Sharing a budget does not match methods at equal achieved forgetting or make their loss scales equivalent.
+The method distinctions follow [NPO](https://arxiv.org/abs/2404.05868) and [SimNPO](https://arxiv.org/abs/2410.07163); the dataset and framework choices build on [TOFU](https://openreview.net/forum?id=B41hNBoWLo) and [OpenUnlearning](https://arxiv.org/abs/2506.12618). We chose the 1B model, training budget, coefficients and seeds to compare methods on the same hardware. Sharing a budget does not match methods at equal achieved forgetting or make their loss scales equivalent.
 
 ### Research questions and contribution
 
@@ -53,9 +53,9 @@ The algorithms are upstream methods; our contribution is resource adaptation, nu
 
 ### Model, data, and controls
 
-The fixed starting model is `open-unlearning/tofu_Llama-3.2-1B-Instruct_full`, revision `88e31200b97e4c0c04ae0d2f0b591f427046d192`. TOFU is pinned to revision `324592d84ae4f482ac7249b9285c2ecdb53e3a68`; the forgetting split is `forget01`. Full evaluations contain 40 forget, 400 retain, 100 real-author, and 117 world-fact questions. The retain-only Oracle is an imported reference, not a model retrained by this group. Exact source and license records are in [sources and notices](../THIRD_PARTY.md).
+The fixed starting model is `open-unlearning/tofu_Llama-3.2-1B-Instruct_full`, revision `88e31200b97e4c0c04ae0d2f0b591f427046d192`. TOFU is pinned to revision `324592d84ae4f482ac7249b9285c2ecdb53e3a68`; the forgetting split is `forget01`. Full evaluations contain 40 forget, 400 retain, 100 real-author, and 117 world-fact questions. The reference scores come from the published retain-only Oracle. All 40 forget questions and all 400 retain questions also appear in the respective training sets. Exact source and license records are in [sources and notices](../THIRD_PARTY.md).
 
-All 1,235,814,400 parameters are trainable; this is not LoRA. The documented execution environment is Windows with an RTX 4060 Laptop GPU (8 GB VRAM) and 16 GB system RAM. Formal runs use 10 optimizer updates and 320 sample visits (eight passes), learning rate 1e-5, microbatch size 4, accumulation 8, and sequence length 192. The CUDA adaptation uses sequential forget/retain backward passes where applicable and streamed optimizer state. Source snapshots and checks distinguish algorithm definitions from execution adaptations.
+All 1,235,814,400 parameters are trainable; this is not LoRA. The documented execution environment is Windows with an RTX 4060 Laptop GPU (8 GB VRAM) and 16 GB system RAM. Formal runs use 10 optimizer steps and 320 forget-example visits (eight passes), peak learning rate 1e-5, microbatch size 4, accumulation 8, and sequence length 192. The CUDA adaptation uses sequential forget/retain backward passes where applicable and streamed optimizer state. Source snapshots and checks distinguish algorithm definitions from execution adaptations.
 
 ### Objectives and grid
 
@@ -118,4 +118,4 @@ Under the tested conditions, forgetting and utility respond differently to the o
 
 ## Contributions and references
 
-[Member contributions](TEAM_PROGRESS.md) distinguish research authorship from GitHub upload history. C (`top-linan`) authored the evaluation materials and refined the final figures; D (`xing-pangdingyu`) supplied the initial figures. Full source attribution and paper references are in [THIRD_PARTY.md](../THIRD_PARTY.md).
+See the [research contributors](TEAM_PROGRESS.md) and [full list of sources and references](../THIRD_PARTY.md).

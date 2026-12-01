@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these research artifacts, please cite the repository, identify the commit used, and cite the relevant upstream papers."
+title: "TOFU Unlearning Study"
+type: software
+authors:
+  - name: "Normalone369"
+    website: "https://github.com/Normalone369"
+  - name: "caojie1126-loryhbox"
+    website: "https://github.com/caojie1126-loryhbox"
+  - name: "top-linan"
+    website: "https://github.com/top-linan"
+  - name: "xing-pangdingyu"
+    website: "https://github.com/xing-pangdingyu"
+repository-code: "https://github.com/Normalone369/tofu-unlearning-study"
+abstract: "Code, experiment records, and figures for a full-parameter comparison of GA, GD, NPO, and SimNPO on TOFU forget01 using Llama 3.2 1B. The study evaluates forgetting, retained utility, and conditional recovery of target facts under alternative prompts."
+keywords:
+  - machine unlearning
+  - language models
+  - reproducibility
+  - TOFU

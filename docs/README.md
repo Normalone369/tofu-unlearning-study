@@ -2,13 +2,11 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-- [Research report](RESEARCH_REPORT.md)
-- [Reproducibility](REPRODUCIBILITY.md)
-- [Data and annotations](DATA_AND_ANNOTATIONS.md)
-- [Contributions](TEAM_PROGRESS.md)
-- [CUDA runbook](CUDA_RUNNING.md)
-- [Evaluation chapter and figures](evaluation/README.md)
+| Research question | Where to look |
+|---|---|
+| What did the four objectives change? | [Research manuscript (PDF)](paper/tofu-unlearning-study.pdf) · [Methods and findings](RESEARCH_REPORT.md) |
+| How sensitive are the results to the retain weight and random seed? | [Evaluation tables and figures](evaluation/README.md) |
+| Which target facts reappear under a different prompt? | [Annotation scope, exclusions and case records](DATA_AND_ANNOTATIONS.md) |
+| How can I check the numbers or repeat the runs? | [Reproducibility guide](REPRODUCIBILITY.md) · [CUDA runbook](CUDA_RUNNING.md) |
 
-These entry points describe the latest results. Historical phase-two reports and original evidence retain their exact bytes; obsolete plans and role-claiming schedules have been removed.
-
-[Historical phase-two evidence](PHASE2_RESULTS.md) · [Project home](../README.md)
+[Project contributors](TEAM_PROGRESS.md) · [Sources and licenses](../THIRD_PARTY.md) · [Project home](../README.md)

@@ -4,6 +4,11 @@
 
 This guide separates checking the published evidence, rebuilding the figures, and running new experiments. All commands below run from the repository root. The saved results describe a fixed Llama-3.2-1B-Instruct / TOFU `forget01` study; they are not a claim of hardware-independent numerical identity.
 
+```sh
+git clone https://github.com/Normalone369/tofu-unlearning-study.git
+cd tofu-unlearning-study
+```
+
 ## 1. Verify the published evidence without a GPU
 
 Use a complete checkout and Python 3.12, the version used for the recorded CUDA environment. The three saved-record checks use the Python standard library; model downloads and training dependencies are unnecessary for this route.
@@ -17,21 +22,21 @@ python3 verify_phase3_grid_delivery.py --require-visual
 | Check | What it verifies |
 |---|---|
 | `verify_results.py` | Frozen reproduction records, data, metrics, provenance, and prepared prompts |
-| `verify_phase3_delivery.py` | The first phase-three delivery, saved source/report identities, and the original 1,600-response annotation packages |
+| `verify_phase3_delivery.py` | The initial prompt experiment, saved source/report identities, and the original 1,600-response annotation packages |
 | `verify_phase3_grid_delivery.py --require-visual` | The complete 49-setting grid, 15,680 prompt outputs, summary arithmetic, annotation-package integrity, and the recorded figure-review binding |
 
 The latter two commands regenerate audit JSON files in the historical study directories. Use a disposable checkout for review, and inspect any resulting changes before committing them. A passing check validates the saved evidence within its stated scope; it does not perform new model inference or independently re-review every figure.
 
-The audit field `human_labels_filled=0` refers to the original blank annotation handoff packages. Those packages remain frozen. The later C workbook and evaluation tables are separate artifacts in [`evaluation/supplementary/`](evaluation/supplementary/); the blank-package count does **not** describe their completion status. Conversely, passing package checks does not certify independent human labeling or adjudication. See the [evaluation report](evaluation/report/evaluation_metrics_and_results.md).
+The audit field `human_labels_filled=0` refers to the original blank annotation templates. Those packages remain frozen. The completed annotation workbook and evaluation tables are separate artifacts in [`evaluation/supplementary/`](evaluation/supplementary/); the blank-package count does **not** describe their completion status. Conversely, passing package checks does not certify independent human labeling or adjudication. See the [evaluation report](evaluation/report/evaluation_metrics_and_results.md).
 
 ## 2. Rebuild the current research figures
 
 Keep plotting dependencies separate from the CUDA training environment: the two environments pin different NumPy versions. For example, on macOS/Linux:
 
 ```sh
-python3 -m venv /tmp/msbd5018-figures-venv
-/tmp/msbd5018-figures-venv/bin/python -m pip install -r scripts/figures/requirements.txt
-/tmp/msbd5018-figures-venv/bin/python scripts/plot_evaluation.py --output-dir /tmp/msbd5018-figures
+python3 -m venv /tmp/tofu-unlearning-figures-venv
+/tmp/tofu-unlearning-figures-venv/bin/python -m pip install -r scripts/figures/requirements.txt
+/tmp/tofu-unlearning-figures-venv/bin/python scripts/plot_evaluation.py --output-dir /tmp/tofu-unlearning-figures
 ```
 
 These commands write regenerated figures outside the repository so the published image bytes remain available for comparison. On Windows, use the corresponding virtual-environment `Scripts/python.exe` path and a temporary output directory.
@@ -73,7 +78,7 @@ The runbook supplies the actual training, cache preparation, evaluation, and pro
 | Complete grid | [`study/phase3/grid-20261029/`](../study/phase3/grid-20261029/): configuration-level metrics, summaries, paired prompt proxies, and manifests |
 | Individual experiments | [`study/runs/`](../study/runs/): recorded configuration, outputs, and provenance; retain the exact source snapshots |
 | Annotation and evaluation materials | [`evaluation/supplementary/`](evaluation/supplementary/): later workbook, derived tables, coding rules, and verification log |
-| Original annotation handoffs | Frozen ZIPs under `study/phase3/`; blank assignments are not completed reviews |
+| Original annotation templates | Frozen ZIPs under `study/phase3/`; blank assignments are not completed reviews |
 | Current report and figures | [`evaluation/report/`](evaluation/report/): interpretation and figures based on the existing evidence |
 
 CUDA full model checkpoints, runtime environments, optimizer scratch files, and generated reference caches are excluded from Git. Saved-record checks can run without weights; direct checkpoint-hash/reload verification requires the matching local full checkpoints. An imported retain-only Oracle supplies comparison records and was not trained locally.

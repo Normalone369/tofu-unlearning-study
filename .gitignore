@@ -46,7 +46,7 @@ reproduction_full/calibration/**/partial.json
 reproduction_full/runs/**/model.safetensors
 reproduction_full/runs/**/training_args.bin
 reproduction_full/runs/**/checkpoint.delta.zip
-output/MSBD5018_选题与提交说明.md
+output/*.md
 study/robustness/runs/
 study/cuda-gpu.lock
 study/runs/*/model/

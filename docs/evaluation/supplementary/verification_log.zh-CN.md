@@ -1,4 +1,4 @@
-# D 指标核验记录
+# 指标核验记录
 
 [English](verification_log.md) | **简体中文**
 

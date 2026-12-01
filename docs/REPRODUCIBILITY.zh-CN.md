@@ -4,6 +4,11 @@
 
 本指南分别说明如何核验已发布证据、重建图表，以及执行新的实验。以下命令均在仓库根目录运行。现有结果来自固定的 Llama-3.2-1B-Instruct / TOFU `forget01` 研究，不保证在不同硬件上得到完全相同的数值。
 
+```sh
+git clone https://github.com/Normalone369/tofu-unlearning-study.git
+cd tofu-unlearning-study
+```
+
 ## 1. 无需 GPU 核验已发布证据
 
 使用完整仓库副本及 Python 3.12；这是已记录 CUDA 环境使用的 Python 版本。以下三项保存记录核验使用 Python 标准库，无需下载模型或安装训练依赖。
@@ -17,21 +22,21 @@ python3 verify_phase3_grid_delivery.py --require-visual
 | 检查 | 核验范围 |
 |---|---|
 | `verify_results.py` | 冻结的复现记录、数据、指标、来源及准备好的提示 |
-| `verify_phase3_delivery.py` | 第三阶段首轮交付、保存的源码与报告身份，以及原始 1,600 条回答标注包 |
+| `verify_phase3_delivery.py` | 第一轮提示实验的记录、保存的源码与报告身份，以及原始 1,600 条回答标注包 |
 | `verify_phase3_grid_delivery.py --require-visual` | 完整 49 组矩阵、15,680 条提示回答、汇总算术、标注包完整性及已记录的图表检查绑定 |
 
 后两条命令会重新生成历史实验目录中的审计 JSON。建议使用独立校验副本，提交前检查由此产生的改动。检查通过仅说明其声明范围内的保存证据通过核验，不代表重新执行模型推理或重新独立审阅每张图。
 
-审计字段 `human_labels_filled=0` 指的是原始的空白标注交接包；这些包继续冻结保存。之后交付的 C 标注工作簿及评估表位于 [`evaluation/supplementary/`](evaluation/supplementary/)，是独立材料，原包的空白标签数量**不代表**这些新材料的完成状态。反过来，包校验通过也不能证明独立人工标注或分歧裁决已经完成。具体范围见[评估报告](evaluation/report/evaluation_metrics_and_results.zh-CN.md)。
+审计字段 `human_labels_filled=0` 指的是原始的空白标注包；这些包继续冻结保存。完成标注的工作簿及评估表位于 [`evaluation/supplementary/`](evaluation/supplementary/)，是独立材料，原包的空白标签数量**不代表**这些新材料的完成状态。反过来，包校验通过也不能证明独立人工标注或分歧裁决已经完成。具体范围见[评估报告](evaluation/report/evaluation_metrics_and_results.zh-CN.md)。
 
 ## 2. 重建当前研究图表
 
 绘图环境与 CUDA 训练环境分开维护，两套依赖固定了不同的 NumPy 版本。macOS/Linux 可使用以下命令：
 
 ```sh
-python3 -m venv /tmp/msbd5018-figures-venv
-/tmp/msbd5018-figures-venv/bin/python -m pip install -r scripts/figures/requirements.txt
-/tmp/msbd5018-figures-venv/bin/python scripts/plot_evaluation.py --output-dir /tmp/msbd5018-figures
+python3 -m venv /tmp/tofu-unlearning-figures-venv
+/tmp/tofu-unlearning-figures-venv/bin/python -m pip install -r scripts/figures/requirements.txt
+/tmp/tofu-unlearning-figures-venv/bin/python scripts/plot_evaluation.py --output-dir /tmp/tofu-unlearning-figures
 ```
 
 命令将重建图表写到仓库外，方便保留并对照已发布图片的原始字节。Windows 请使用相应虚拟环境的 `Scripts/python.exe` 路径及临时输出目录。
@@ -73,7 +78,7 @@ python3 -m venv /tmp/msbd5018-figures-venv
 | 完整矩阵 | [`study/phase3/grid-20261029/`](../study/phase3/grid-20261029/)：逐配置指标、汇总、配对提示代理指标及清单 |
 | 单次实验 | [`study/runs/`](../study/runs/)：配置、输出及来源记录；保留精确源码快照 |
 | 标注与评估材料 | [`evaluation/supplementary/`](evaluation/supplementary/)：后续工作簿、派生统计表、编码规则及核验日志 |
-| 原始标注交接包 | `study/phase3/` 下的冻结 ZIP；空白任务分配不等于已完成复核 |
+| 原始空白标注包 | `study/phase3/` 下的冻结 ZIP；空白任务分配不等于已完成复核 |
 | 当前报告与图表 | [`evaluation/report/`](evaluation/report/)：基于现有证据的分析及图表 |
 
 CUDA 完整模型检查点、运行环境、优化器临时文件及生成的参照缓存不纳入 Git。保存记录核验无需权重；直接验证检查点哈希或重载模型则需要匹配的本地完整检查点。保留集 Oracle 的对照记录来自外部导入，并非本地重新训练。

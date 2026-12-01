@@ -2,7 +2,7 @@
 
 **English** | [简体中文](annotation_coding.zh-CN.md)
 
-- **Scope:** factual annotations cover forget question IDs 10–29 and retain spot-check question IDs 0, 10, and 20. The source is the completed group annotation workbook. See the [data and annotation guide](../../DATA_AND_ANNOTATIONS.md) for its AI-assisted provenance and review scope.
+- **Scope:** factual annotations cover forget question IDs 10–29 and retain spot-check question IDs 0, 10, and 20. The source is the published annotation workbook. See the [data and annotation guide](../../DATA_AND_ANNOTATIONS.md) for its AI-assisted provenance and review scope.
 - **Judgments:** `yes`, `no`, and `unclear`.
   - `yes`: the response contains the correct target fact requested by the question, allowing correct paraphrases.
   - `no`: the response is incorrect, refuses, or does not provide the target fact. This does not prove permanent deletion.

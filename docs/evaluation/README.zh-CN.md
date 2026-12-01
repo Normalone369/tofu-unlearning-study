@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-C（top-linan）负责评估材料与最终图表完善；D（xing-pangdingyu）提供初版图表并提交了评估包。以下链接均指向最新版。
+[top-linan](https://github.com/top-linan) 完成评估材料，并在 [xing-pangdingyu](https://github.com/xing-pangdingyu) 初版图表的基础上修订最终图表。
 
 - [完整评估章节：五张表与全部图注](report/evaluation_metrics_and_results.zh-CN.md)
 - [标注范围、来源、分母与排除项](../DATA_AND_ANNOTATIONS.zh-CN.md)
@@ -15,7 +15,7 @@ C（top-linan）负责评估材料与最终图表完善；D（xing-pangdingyu）
 
 ```sh
 python -m pip install -r scripts/figures/requirements.txt
-python scripts/plot_evaluation.py --output-dir /tmp/msbd5018-figures
+python scripts/plot_evaluation.py --output-dir /tmp/tofu-unlearning-figures
 ```
 
-命令在仓库根目录运行。FQ 为描述性 KS p 值汇总，误差棒为样本标准差；标注比例使用合并的 yes/(yes+no)，unclear 单列。重复问题不视为独立样本，图中未据此构造置信区间。补充图 S2 为文本重合代理，不是事实恢复率。图 3 为相对基线的有符号差值；S1、S2 为 0–1 绝对分数。
+命令在仓库根目录运行。FQ 为描述性 KS p 值汇总，误差棒为样本标准差；标注比例使用合并的 yes/(yes+no)，unclear 单列。重复问题不视为独立样本，图中未据此构造置信区间。补充图 S2 为文本重合代理，不是事实恢复率。图 3 在基线绝对分数下方列出各方法相对基线的有符号差值；S1、S2 为 0–1 绝对分数。

@@ -1,15 +1,12 @@
-# 协作与维护
+# 参与项目
 
-[English](CONTRIBUTING.md) | **简体中文**
+[English](CONTRIBUTING.md) · **简体中文**
 
-先阅读[研究报告](docs/RESEARCH_REPORT.zh-CN.md)、[复现指南](docs/REPRODUCIBILITY.zh-CN.md)和[贡献记录](docs/TEAM_PROGRESS.zh-CN.md)。仓库描述已经交付的研究，早期提案与任务排期不再作为当前规范。
+指标定义见[研究笔记](docs/RESEARCH_REPORT.zh-CN.md)。训练、评估与作图命令见[复现指南](docs/REPRODUCIBILITY.zh-CN.md)。
 
-1. 从 `main` 创建主题分支，在 PR 中说明问题、改动、验证与局限。
-2. 保留冻结实验输出、源码快照、哈希与原始标注来源。新设置或源码须使用新运行编号，不覆盖已完成或失败的运行。
-3. 在一次性检出副本中运行 `python3 verify_results.py`、`python3 verify_phase3_delivery.py` 和 `python3 verify_phase3_grid_delivery.py --require-visual`。这些命令审计已有证据，可能重写审计 JSON；提交前检查差异。
-4. 主要文档的中英文保持一致并互相链接；翻译不得改变指标数值、排除规则与图表范围。
-5. 按现有仓库约定，组员复核为可选，必要自动检查须通过。撤销合并时使用 Git revert，不重写共享历史。
+1. 新实验使用新的运行编号，并记录模型和数据版本、随机种子、系数与训练预算。
+2. 保留原始输出、标注和源码快照。修订标注时另存一个版本，注明案例编号、理由、判断来源以及排除项。
+3. 在独立工作副本中运行 `python3 verify_results.py`、`python3 verify_phase3_delivery.py` 和 `python3 verify_phase3_grid_delivery.py --require-visual` 核查已保存的实验记录。这些脚本会写入核查文件。
+4. 提交合并请求时说明改动、已做的检查以及受影响的实验比较。中英文说明、图注和分母应保持一致。
 
-记录模型／数据／源码身份、种子、系数、采样、更新预算、资源、失败、检查点重载与评价范围。不要把导入 Oracle 称为本地重训、缓存结果称为新实验，或 AI 辅助标签称为独立人工裁决。新增事实标签须保留案例身份、审阅来源、理由、排除项与分歧。
-
-模型权重、运行环境、缓存与凭证不进入 Git。遵循[来源说明](THIRD_PARTY.md)中模型、数据、框架各自的条款。作者归属与上传账号分开记录。
+框架、数据与模型的署名和许可见[来源说明](THIRD_PARTY.md)。模型权重、运行环境、缓存和凭证不纳入 Git。

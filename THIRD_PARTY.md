@@ -16,10 +16,10 @@ See `LICENSES/LLAMA_3_2_LICENSE.txt`, `LICENSES/Notice.txt`, and the model publi
 
 ## Research references
 
-These sources support the [research background and scope](docs/RESEARCH_REPORT.md#1-research-questions-and-context) ([中文](docs/RESEARCH_REPORT.zh-CN.md#1-研究问题与背景)) and Part 1 of the group presentation. Numbering follows the presentation's reference list.
+The [study report](docs/paper/tofu-unlearning-study.pdf) draws on the following work. The full comparison uses the TOFU benchmark and OpenUnlearning implementations of the four objectives.
 
 1. Bourtoule et al. (2021). *Machine Unlearning*. IEEE Symposium on Security and Privacy. [arXiv:1912.03817](https://arxiv.org/abs/1912.03817). Introduces SISA and selective retraining through a training-time organization.
-2. Maini et al. (2024). *TOFU: A Task of Fictitious Unlearning for LLMs*. [arXiv:2401.06121](https://arxiv.org/abs/2401.06121). Provides the fictitious-author benchmark and forgetting–utility evaluation context.
+2. Maini et al. (2024). *TOFU: A Task of Fictitious Unlearning for LLMs*. [COLM 2024](https://openreview.net/forum?id=B41hNBoWLo). Provides the fictitious-author benchmark and forgetting–utility evaluation context.
 3. Zhang et al. (2024). *Negative Preference Optimization: From Catastrophic Collapse to Effective Unlearning*. COLM. [arXiv:2404.05868](https://arxiv.org/abs/2404.05868). Defines the reference-relative negative-preference objective.
 4. Fan et al. (2025). *Simplicity Prevails: Rethinking Negative Preference Optimization for LLM Unlearning*. NeurIPS. [arXiv:2410.07163](https://arxiv.org/abs/2410.07163). Develops a reference-free, length-normalized objective; first posted as a preprint in 2024.
 5. Li et al. (2024). *The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning*. ICML. [Proceedings](https://proceedings.mlr.press/v235/li24bc.html) · [arXiv:2403.03218](https://arxiv.org/abs/2403.03218). Introduces WMDP and the RMU representation-based method.
